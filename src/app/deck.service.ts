@@ -79,7 +79,12 @@ export class DeckService {
     this._cards.update((cards) => cards.filter((card) => card.id !== id));
     this.save();
   }
-
+  // Replace everything with imported data (used by Import).
+  replaceAll(decks: Deck[], cards: Card[]): void {
+    this._decks.set(decks);
+    this._cards.set(cards);
+    this.save();
+  }
   // Load saved data. On the very first visit, start with the seed deck.
   private load(): void {
     try {
