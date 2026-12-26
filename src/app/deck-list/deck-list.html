@@ -1,1 +1,28 @@
-<p>deck-list works!</p>
+<h1>My decks</h1>
+
+@if (deckService.storageError(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+}
+
+@if (deckService.decks().length === 0) {
+  <p class="empty">You don't have any decks yet. Create one below.</p>
+} @else {
+  <ul class="deck-list">
+    @for (deck of deckService.decks(); track deck.id) {
+      <li class="deck-card">
+        <h2><a [routerLink]="['/deck', deck.id]">{{ deck.name }}</a></h2>
+        <p>{{ deck.description }}</p>
+        <p class="meta">
+          {{ deckService.cardsInDeck(deck.id).length }} cards ·
+          {{ deckService.dueCards(deck.id).length }} due today
+        </p>
+      </li>
+    }
+  </ul>
+}
+
+<form class="new-deck" (ngSubmit)="addDeck()">
+  <label for="new-deck-name">New deck name</label>
+  <input id="new-deck-name" name="newDeckName" [(ngModel)]="newDeckName" required />
+  <button type="submit">Add deck</button>
+</form>
