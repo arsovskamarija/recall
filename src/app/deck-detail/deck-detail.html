@@ -1,1 +1,55 @@
-<p>deck-detail works!</p>
+@if (deck(); as deck) {
+  <a routerLink="/" class="back">← All decks</a>
+  <h1>{{ deck.name }}</h1>
+  <p>{{ deck.description }}</p>
+
+  <a class="button primary" [routerLink]="['/deck', deck.id, 'study']">
+    Study now ({{ dueCount() }} due)
+  </a>
+
+  <div class="filters" role="group" aria-label="Filter cards">
+    @for (option of filterOptions; track option.value) {
+      <button
+        type="button"
+        [class.active]="filter() === option.value"
+        [attr.aria-pressed]="filter() === option.value"
+        (click)="filter.set(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  <label for="search">Search cards</label>
+  <input id="search" type="search" #searchBox (input)="search.set(searchBox.value)" />
+
+  @if (cards().length === 0) {
+    <p class="empty">This deck has no cards yet. Add your first one below.</p>
+  } @else if (filteredCards().length === 0) {
+    <p class="empty">No cards match this filter.</p>
+  } @else {
+    <ul class="card-list">
+      @for (card of filteredCards(); track card.id) {
+        <li class="card-item">
+          <p class="question">{{ card.question }}</p>
+          <p class="answer">{{ card.answer }}</p>
+          <p class="meta">Next review: {{ card.dueDate }}</p>
+          <button type="button" (click)="deleteCard(card.id)">Delete</button>
+        </li>
+      }
+    </ul>
+  }
+
+  <form class="add-card" (ngSubmit)="addCard(deck.id)">
+    <h2>Add a card</h2>
+    <label for="question">Question</label>
+    <input id="question" name="question" [(ngModel)]="newQuestion" required />
+    <label for="answer">Answer</label>
+    <input id="answer" name="answer" [(ngModel)]="newAnswer" required />
+    <button type="submit">Add card</button>
+  </form>
+} @else {
+  <p class="error" role="alert">
+    This deck doesn't exist. <a routerLink="/">Back to all decks</a>
+  </p>
+}
