@@ -26,3 +26,19 @@
   <input id="new-deck-name" name="newDeckName" [(ngModel)]="newDeckName" required />
   <button type="submit">Add deck</button>
 </form>
+
+<section class="backup" aria-labelledby="backup-heading">
+  <h2 id="backup-heading">Backup</h2>
+  <p>
+    Your decks are saved only in this browser. Export a backup file to keep them safe,
+    or import one to restore them. Importing replaces all current decks.
+  </p>
+  <button type="button" (click)="exportBackup()">Export backup</button>
+
+  <label for="import-file">Import a backup file</label>
+  <input id="import-file" type="file" accept=".json,application/json" (change)="importBackup($event)" />
+
+  @if (importStatus() !== 'idle') {
+    <p [class]="importStatus()" role="status" aria-live="polite">{{ importMessage() }}</p>
+  }
+</section>
