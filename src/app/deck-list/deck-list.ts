@@ -3,12 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DeckService, todayString } from '../deck.service';
 import { parseBackup, toBackupJson } from '../import-export';
+import { Message } from '../message/message';
 
 type ImportStatus = 'idle' | 'loading' | 'success' | 'error';
 
 @Component({
   selector: 'app-deck-list',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, Message],
   templateUrl: './deck-list.html',
   styleUrl: './deck-list.scss',
 })

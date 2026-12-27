@@ -1,11 +1,11 @@
 <h1>My decks</h1>
 
 @if (deckService.storageError(); as error) {
-  <p class="error" role="alert">{{ error }}</p>
+  <app-message type="error">{{ error }}</app-message>
 }
 
 @if (deckService.decks().length === 0) {
-  <p class="empty">You don't have any decks yet. Create one below.</p>
+  <app-message type="empty">You don't have any decks yet. Create one below.</app-message>
 } @else {
   <ul class="deck-list">
     @for (deck of deckService.decks(); track deck.id) {

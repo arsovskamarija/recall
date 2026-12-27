@@ -2,11 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Card } from '../models';
 import { DeckService, todayString } from '../deck.service';
+import { Message } from '../message/message';
 import { Rating, schedule } from '../scheduler';
 
 @Component({
   selector: 'app-study',
-  imports: [RouterLink],
+  imports: [RouterLink, Message],
   templateUrl: './study.html',
   styleUrl: './study.scss',
   // Listen to the keyboard on the whole page (Space = show answer, 1-4 = rate)

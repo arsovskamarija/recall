@@ -1,7 +1,7 @@
 @if (!deck) {
-  <p class="error" role="alert">
+  <app-message type="error">
     This deck doesn't exist. <a routerLink="/">Back to all decks</a>
-  </p>
+  </app-message>
 } @else {
   <a [routerLink]="['/deck', deckId]" class="back">← Back to {{ deck.name }}</a>
   <h1>Studying: {{ deck.name }}</h1>
@@ -38,7 +38,7 @@
   } @else {
     <section class="done">
       @if (reviewed() === 0) {
-        <p class="empty">Nothing due today in this deck. Come back tomorrow!</p>
+        <app-message type="empty">Nothing due today in this deck. Come back tomorrow!</app-message>
       } @else {
         <p>Session done! You reviewed {{ reviewed() }} cards.</p>
       }
