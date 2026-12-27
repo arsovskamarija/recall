@@ -1,0 +1,33 @@
+@if (!deck) {
+  <app-message type="error">
+    This deck doesn't exist. <a routerLink="/">Back to all decks</a>
+  </app-message>
+} @else {
+  <a [routerLink]="['/deck', deckId]" class="back">← Back to {{ deck.name }}</a>
+  <h1>Stats: {{ deck.name }}</h1>
+
+  @if (counts().total === 0) {
+    <app-message type="empty">This deck has no cards yet, so there are no stats.</app-message>
+  } @else {
+    <ul class="stat-tiles">
+      <li><span class="value">{{ counts().total }}</span> cards</li>
+      <li><span class="value">{{ dueToday() }}</span> due today</li>
+      <li><span class="value">{{ counts().new }}</span> new</li>
+      <li><span class="value">{{ counts().learning }}</span> learning</li>
+      <li><span class="value">{{ counts().mastered }}</span> mastered</li>
+    </ul>
+
+    <p class="meta">Average ease of studied cards: {{ averageEase() ?? 'no cards studied yet' }}</p>
+
+    <h2>Reviews in the next 7 days</h2>
+    <ul class="bar-chart" aria-label="Number of cards due on each of the next 7 days">
+      @for (day of upcoming(); track day.day) {
+        <li>
+          <span class="bar-label">{{ day.label }}</span>
+          <span class="bar" [style.width.%]="day.percent"></span>
+          <span class="bar-count">{{ day.count }}</span>
+        </li>
+      }
+    </ul>
+  }
+}

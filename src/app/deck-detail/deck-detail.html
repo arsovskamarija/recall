@@ -6,6 +6,7 @@
   <a class="button primary" [routerLink]="['/deck', deck.id, 'study']">
     Study now ({{ dueCount() }} due)
   </a>
+  <a class="button" [routerLink]="['/deck', deck.id, 'stats']">Stats</a>
 
   <div class="filters" role="group" aria-label="Filter cards">
     @for (option of filterOptions; track option.value) {
