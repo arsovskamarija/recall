@@ -49,6 +49,11 @@ export class DeckDetail {
   protected newQuestion = '';
   protected newAnswer = '';
 
+  // Editing: which card is being edited, and the text in its fields
+  protected readonly editingId = signal<string | null>(null);
+  protected editQuestion = '';
+  protected editAnswer = '';
+
   protected addCard(deckId: string): void {
     const question = this.newQuestion.trim();
     const answer = this.newAnswer.trim();
@@ -56,6 +61,25 @@ export class DeckDetail {
     this.deckService.addCard(deckId, question, answer);
     this.newQuestion = '';
     this.newAnswer = '';
+  }
+
+  protected startEdit(card: Card): void {
+    this.editingId.set(card.id);
+    this.editQuestion = card.question;
+    this.editAnswer = card.answer;
+  }
+
+  protected saveEdit(card: Card): void {
+    const question = this.editQuestion.trim();
+    const answer = this.editAnswer.trim();
+    if (!question || !answer) return;
+    // Keep the scheduling fields; only the text changes.
+    this.deckService.updateCard({ ...card, question, answer });
+    this.editingId.set(null);
+  }
+
+  protected cancelEdit(): void {
+    this.editingId.set(null);
   }
 
   protected deleteCard(id: string): void {

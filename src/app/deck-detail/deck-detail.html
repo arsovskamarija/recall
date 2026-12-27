@@ -31,10 +31,22 @@
     <ul class="card-list">
       @for (card of filteredCards(); track card.id) {
         <li class="card-item">
-          <p class="question">{{ card.question }}</p>
-          <p class="answer">{{ card.answer }}</p>
-          <p class="meta">Next review: {{ card.dueDate }}</p>
-          <button type="button" (click)="deleteCard(card.id)">Delete</button>
+          @if (editingId() === card.id) {
+            <form (ngSubmit)="saveEdit(card)">
+              <label [attr.for]="'edit-question-' + card.id">Question</label>
+              <input [id]="'edit-question-' + card.id" name="editQuestion" [(ngModel)]="editQuestion" required />
+              <label [attr.for]="'edit-answer-' + card.id">Answer</label>
+              <input [id]="'edit-answer-' + card.id" name="editAnswer" [(ngModel)]="editAnswer" required />
+              <button type="submit">Save</button>
+              <button type="button" (click)="cancelEdit()">Cancel</button>
+            </form>
+          } @else {
+            <p class="question">{{ card.question }}</p>
+            <p class="answer">{{ card.answer }}</p>
+            <p class="meta">Next review: {{ card.dueDate }}</p>
+            <button type="button" (click)="startEdit(card)">Edit</button>
+            <button type="button" (click)="deleteCard(card.id)">Delete</button>
+          }
         </li>
       }
     </ul>
