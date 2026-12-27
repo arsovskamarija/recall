@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Card } from '../models';
 import { DeckService, todayString } from '../deck.service';
 import { Message } from '../message/message';
-import { Rating, schedule } from '../scheduler';
+import { buildSessionQueue, Rating, schedule } from '../scheduler';
 
 @Component({
   selector: 'app-study',
@@ -20,8 +20,10 @@ export class Study {
   protected readonly deckId = this.route.snapshot.paramMap.get('id') ?? '';
   protected readonly deck = this.deckService.getDeck(this.deckId);
 
-  // The cards for this session: the ones due when the session starts.
-  protected readonly queue = signal<Card[]>(this.deckService.dueCards(this.deckId));
+  // The cards for this session: at most 20 reviews (most overdue first) + 10 new cards.
+  protected readonly queue = signal<Card[]>(
+    buildSessionQueue(this.deckService.cardsInDeck(this.deckId), todayString()),
+  );
   protected readonly current = computed(() => this.queue()[0]);
   protected readonly revealed = signal(false);
   protected readonly reviewed = signal(0);

@@ -1,5 +1,5 @@
 import { Card } from './models';
-import { addDays, schedule } from './scheduler';
+import { addDays, buildSessionQueue, localDateString, schedule } from './scheduler';
 
 const TODAY = '2026-12-26';
 
@@ -65,5 +65,40 @@ describe('addDays', () => {
   it('works across the end of a month and a year', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(addDays('2026-02-27', 2)).toBe('2026-03-01');
+  });
+});
+
+describe('localDateString', () => {
+  it('uses my local date, not UTC, late at night', () => {
+    // 31 December, 23:30 local time
+    expect(localDateString(new Date(2026, 11, 31, 23, 30))).toBe('2026-12-31');
+    // 1 January, 00:30 local time (in UTC this is still 31 December in Skopje)
+    expect(localDateString(new Date(2027, 0, 1, 0, 30))).toBe('2027-01-01');
+  });
+});
+
+describe('buildSessionQueue', () => {
+  function card(id: string, interval: number, dueDate: string): Card {
+    return { ...newCard(), id, interval, dueDate };
+  }
+
+  it('limits a session to 20 reviews after a missed week, most overdue first', () => {
+    const cards = Array.from({ length: 300 }, (_, i) =>
+      card(`r${i}`, 6, addDays('2026-12-01', i % 20)),
+    );
+    const queue = buildSessionQueue(cards, TODAY);
+    expect(queue.length).toBe(20);
+    expect(queue[0].dueDate).toBe('2026-12-01');
+  });
+
+  it('adds at most 10 new cards', () => {
+    const cards = Array.from({ length: 15 }, (_, i) => card(`n${i}`, 0, TODAY));
+    expect(buildSessionQueue(cards, TODAY).length).toBe(10);
+  });
+
+  it('skips cards that are not due yet', () => {
+    const cards = [card('future', 6, '2027-01-05'), card('due', 6, TODAY)];
+    const queue = buildSessionQueue(cards, TODAY);
+    expect(queue.map((c) => c.id)).toEqual(['due']);
   });
 });

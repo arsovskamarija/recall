@@ -1,4 +1,5 @@
 import { Card, Deck } from './models';
+import { localDateString } from './scheduler';
 
 // The first deck the app starts with. Real questions from my course.
 export const SEED_DECKS: Deck[] = [
@@ -9,8 +10,8 @@ export const SEED_DECKS: Deck[] = [
   },
 ];
 
-// Today's date as "YYYY-MM-DD", so every new card is due today.
-const today = new Date().toISOString().slice(0, 10);
+// Today's date as "YYYY-MM-DD" in my local time zone, so every new card is due today.
+const today = localDateString();
 
 // Helper: builds a card with the starting spaced repetition values.
 function card(id: string, question: string, answer: string): Card {

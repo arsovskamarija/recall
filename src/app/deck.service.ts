@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { Card, Deck } from './models';
+import { localDateString } from './scheduler';
 import { SEED_CARDS, SEED_DECKS } from './seed-data';
 
 const STORAGE_KEY = 'recall-data';
@@ -10,9 +11,9 @@ interface StoredData {
   cards: Card[];
 }
 
-// Today's date as "YYYY-MM-DD".
+// Today's date as "YYYY-MM-DD", in my local time zone.
 export function todayString(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDateString();
 }
 
 @Injectable({ providedIn: 'root' })
@@ -79,12 +80,14 @@ export class DeckService {
     this._cards.update((cards) => cards.filter((card) => card.id !== id));
     this.save();
   }
+
   // Replace everything with imported data (used by Import).
   replaceAll(decks: Deck[], cards: Card[]): void {
     this._decks.set(decks);
     this._cards.set(cards);
     this.save();
   }
+
   // Load saved data. On the very first visit, start with the seed deck.
   private load(): void {
     try {
