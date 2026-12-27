@@ -9,7 +9,7 @@ Recall is a quiz trainer that schedules questions based on how well I know them.
 ## Features
 
 - Deck list with card counts and "due today" counts
-- Deck page (`/deck/:id`) with filters (all, due today, struggling, mastered), search, add and delete cards
+- Deck page (/deck/:id) with filters (all, due today, struggling, mastered), search, add, edit and delete cards
 - Study session (`/deck/:id/study`): reveal the answer, rate it Again / Hard / Good / Easy, keyboard shortcuts (Space, 1–4)
 - SM-2 scheduling: each rating updates the card's ease, interval and next due date
 - Data saved in the browser (localStorage), with export to a JSON backup file and import with validation
@@ -44,4 +44,3 @@ ng test --watch=false
 
 - The stats page with charts from the proposal was not built (time).
 - Questions are answered by revealing and self-rating, not by multiple choice or typing the answer.
-- Cards can be added and deleted, but not edited.
